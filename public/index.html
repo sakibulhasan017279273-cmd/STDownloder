@@ -1,326 +1,204 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>STDownloader – Instagram, TikTok & Facebook Video Downloader Free</title>
-<meta name="description" content="Download Instagram videos, Reels, TikTok without watermark, Facebook videos free. No login. HD quality."/>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
-<style>
-/* ═══════ THEMES ═══════ */
-:root{--P1:#e1306c;--P2:#833ab4;--grad-btn:linear-gradient(135deg,#e1306c,#833ab4);--grad-logo:linear-gradient(135deg,#833ab4,#e1306c,#fcb045);--hero-top:linear-gradient(160deg,#0f001e 0%,#2d0066 28%,#8b0042 65%,#e8590c 100%);--step-bg:linear-gradient(135deg,#e1306c,#833ab4);--step-sh:rgba(225,48,108,.4);--step-br:rgba(225,48,108,.14);--tab-col:#c0135a;--bg:#f6f4fc;--card:#fff;--text:#1a0a2e;--text2:#5a4a7a;--border:#e8e3f4;--inp:#f5f3fc;--feat-ico:linear-gradient(135deg,#fce4ec,#f3e5f5);--prog:linear-gradient(90deg,#e1306c,#833ab4);}
-body.tt{--P1:#ff0050;--P2:#00f2ea;--grad-btn:linear-gradient(135deg,#ff0050,#000 55%,#00f2ea);--grad-logo:linear-gradient(135deg,#ff0050,#000 50%,#00f2ea);--hero-top:linear-gradient(160deg,#0d0010 0%,#1a0008 30%,#002018 70%,#001a10 100%);--step-bg:linear-gradient(135deg,#ff0050,#00f2ea);--step-sh:rgba(255,0,80,.4);--step-br:rgba(255,0,80,.14);--tab-col:#ff0050;--bg:#f4f8fc;--card:#fff;--text:#0a0a0a;--text2:#3a3a3a;--border:#dce8f0;--inp:#eef5f9;--feat-ico:linear-gradient(135deg,#ffe0ea,#e0f8f8);--prog:linear-gradient(90deg,#ff0050,#00f2ea);}
-body.fb{--P1:#1877f2;--P2:#0d5ed9;--grad-btn:linear-gradient(135deg,#1877f2,#0d5ed9);--grad-logo:linear-gradient(135deg,#1877f2,#0d5ed9);--hero-top:linear-gradient(160deg,#001a40 0%,#003080 35%,#0d5ed9 80%,#1877f2 100%);--step-bg:linear-gradient(135deg,#1877f2,#0d5ed9);--step-sh:rgba(24,119,242,.38);--step-br:rgba(24,119,242,.14);--tab-col:#1877f2;--bg:#eef4ff;--card:#fff;--text:#001840;--text2:#2a4a80;--border:#c8d8f8;--inp:#f0f5ff;--feat-ico:linear-gradient(135deg,#ddeeff,#c8d8f8);--prog:linear-gradient(90deg,#1877f2,#0d5ed9);}
-
-/* ═══════ RESET & HEADER ═══════ */
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;transition:background .45s,color .4s}
-a{text-decoration:none;color:inherit}
-button{font-family:inherit;cursor:pointer;border:none;outline:none}
-::-webkit-scrollbar{width:5px}
-::-webkit-scrollbar-thumb{background:var(--border);border-radius:99px}
-.hdr{position:sticky;top:0;z-index:999;background:var(--card);border-bottom:1px solid var(--border);box-shadow:0 1px 12px rgba(0,0,0,.06);transition:background .4s,border-color .4s}.hdr-in{max-width:1120px;margin:0 auto;padding:0 22px;height:62px;display:flex;align-items:center;justify-content:space-between;gap:14px}.logo{font-size:1.45rem;font-weight:900;letter-spacing:-.04em;background:var(--grad-logo);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;flex-shrink:0;transition:background .4s}.hdr-r{display:flex;align-items:center;gap:8px;flex-shrink:0}.hbtn{padding:7px 14px;border-radius:99px;border:1.5px solid var(--border);background:var(--card);font-size:.78rem;font-weight:700;color:var(--text2);cursor:pointer;transition:all .2s;white-space:nowrap}.hbtn:hover{border-color:var(--P1);color:var(--P1)}
-
-/* ═══════ HERO & PLATFORM PILLS ═══════ */
-.hero-top{background:var(--hero-top);padding:56px 20px 0;text-align:center;color:#fff;position:relative;overflow:hidden;transition:background .55s}.hero-blobs{position:absolute;inset:0;pointer-events:none;overflow:hidden}.hblob{position:absolute;border-radius:50%;filter:blur(72px);opacity:.18;animation:hbf ease-in-out infinite}.hb1{width:380px;height:380px;background:#ee2a7b;left:-100px;top:-80px;animation-duration:20s}.hb2{width:260px;height:260px;background:#f9ce34;right:6%;top:12%;animation-duration:25s;animation-delay:-9s}.hb3{width:200px;height:200px;background:#6228d7;left:40%;bottom:-50px;animation-duration:18s;animation-delay:-5s}@keyframes hbf{0%,100%{transform:translateY(0)}50%{transform:translateY(-28px)}}.hero-in{position:relative;z-index:1;max-width:720px;margin:0 auto;padding-bottom:0}
-.plat-pills{display:inline-flex;background:var(--card);border-radius:99px;padding:8px;gap:8px;margin-bottom:32px;border:1px solid var(--border);box-shadow:0 8px 24px rgba(0,0,0,.08);transition:background .4s,border-color .4s}
-.pp{padding:10px 24px;border-radius:99px;border:none;background:transparent;color:var(--text2);font-family:inherit;font-size:.9rem;font-weight:700;display:flex;align-items:center;gap:8px;cursor:pointer;transition:all .25s ease;white-space:nowrap}
-.pp i{font-size:1.05rem}
-.pp:not(.on):hover{background:var(--inp);color:var(--text)}
-.pp.on{background:var(--grad-btn);color:#fff;box-shadow:0 5px 15px var(--step-sh);font-weight:800}
-body.tt .pp.on{color:#000}
-.hero-top h1{font-size:clamp(1.9rem,5.5vw,3rem);font-weight:900;letter-spacing:-.04em;line-height:1.12;margin-bottom:10px;text-shadow:0 2px 20px rgba(0,0,0,.28)}.hero-top p{font-size:1rem;opacity:.85;line-height:1.68;max-width:480px;margin:0 auto 0;padding-bottom:40px}.hero-bot{background:var(--bg);transition:background .45s;padding-bottom:0}
-
-/* ═══════ DOWNLOAD CARD & RESULT ═══════ */
-.card-wrap{max-width:760px;margin:-60px auto 0;padding:0 18px;position:relative;z-index:10}.dl-card{background:var(--card);border-radius:24px;padding:28px;box-shadow:0 26px 72px rgba(0,0,0,.15);border:1px solid var(--border);transition:background .4s,border-color .4s}.inp-row{display:flex;align-items:center;background:var(--inp);border:2px solid var(--border);border-radius:14px;padding:5px 8px 5px 16px;gap:8px;transition:all .25s;margin-bottom:12px}.inp-row:focus-within{border-color:var(--P1);background:var(--card);box-shadow:0 0 0 4px rgba(225,48,108,.09)}body.tt .inp-row:focus-within{box-shadow:0 0 0 4px rgba(255,0,80,.1)}body.fb .inp-row:focus-within{box-shadow:0 0 0 4px rgba(24,119,242,.1)}.inp-row input{flex:1;min-width:0;border:none;background:transparent;padding:12px 0;font-size:.97rem;color:var(--text);font-family:inherit;font-weight:500;outline:none}.inp-row input::placeholder{color:var(--text2);opacity:.65;font-weight:400}.x-btn{flex-shrink:0;width:26px;height:26px;border-radius:50%;background:#e0d8f0;border:none;cursor:pointer;display:none;align-items:center;justify-content:center;font-size:.72rem;color:#6a5a9a;transition:all .2s}body.tt .x-btn{background:#dce8f0;color:#444}body.fb .x-btn{background:#dde8fc;color:#1877f2}.x-btn:hover{background:var(--P1);color:#fff}.x-btn.vis{display:flex}.paste-btn{flex-shrink:0;height:42px;padding:0 18px;border-radius:10px;border:1.5px solid var(--border);background:var(--card);color:var(--text2);font-size:.83rem;font-weight:800;display:flex;align-items:center;gap:6px;transition:all .2s;white-space:nowrap}.paste-btn:hover{border-color:var(--P1);color:var(--P1)}.dl-btn{width:100%;height:52px;border:none;border-radius:14px;background:var(--grad-btn);color:#fff;font-family:inherit;font-size:1.05rem;font-weight:900;letter-spacing:-.01em;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 7px 24px var(--step-sh);transition:all .25s}body.tt .dl-btn{box-shadow:0 7px 24px rgba(255,0,80,.3)}body.fb .dl-btn{box-shadow:0 7px 24px rgba(24,119,242,.28)}.dl-btn:hover:not(:disabled){transform:translateY(-3px);filter:brightness(1.07)}.dl-btn:active:not(:disabled){transform:translateY(0)}.dl-btn:disabled{opacity:.65;cursor:not-allowed}.prog-wrap{display:none;margin-top:12px}.prog-track{height:5px;background:var(--border);border-radius:99px;overflow:hidden}.prog-fill{height:100%;background:var(--prog);border-radius:99px;width:0%;transition:width .65s ease}.prog-lbl{font-size:.71rem;color:var(--text2);text-align:center;margin-top:5px;font-weight:600}.err-panel{display:none;margin-top:14px;border-radius:16px;overflow:hidden;animation:errIn .28s ease}@keyframes errIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}.err-head{background:#fff5f7;border:1.5px solid #ffc8d4;border-bottom:none;border-radius:16px 16px 0 0;padding:14px 18px;display:flex;align-items:center;gap:10px}body.tt .err-head{background:#fff3f6;border-color:#ffc0cc}body.fb .err-head{background:#f0f5ff;border-color:#b8d0fa}.err-ico-wrap{width:36px;height:36px;border-radius:50%;background:#ffd0dc;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}body.fb .err-ico-wrap{background:#c8d8fa}.err-ttl{font-size:.92rem;font-weight:800;color:#c62828}body.fb .err-ttl{color:#1455c0}.err-body{background:#fffbfc;border:1.5px solid #ffc8d4;border-top:1px solid #ffeaee;border-radius:0 0 16px 16px;padding:14px 18px}body.tt .err-body{background:#fffbfc;border-color:#ffc0cc;border-top-color:#ffeef2}body.fb .err-body{background:#f8fbff;border-color:#b8d0fa;border-top-color:#deeaff}.err-steps{list-style:none;display:flex;flex-direction:column;gap:10px}.err-steps li{display:flex;align-items:flex-start;gap:10px;font-size:.84rem;color:var(--text2);line-height:1.55}.err-step-n{width:24px;height:24px;border-radius:50%;background:var(--grad-btn);color:#fff;font-size:.72rem;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}body.tt .err-step-n{color:#000}.err-steps li strong{color:var(--P1)}.res-panel{display:none;margin-top:16px;animation:resIn .38s cubic-bezier(.34,1.56,.64,1)}@keyframes resIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}.res-card{border-radius:16px;overflow:hidden;border:1px solid var(--border)}.thumb-area{position:relative;width:100%;padding-top:56.25%;background:#08000f;cursor:pointer;overflow:hidden}.thumb-area>*{position:absolute;inset:0}.thumb-ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;background:linear-gradient(135deg,#0a001e,#1e0a3c)}.ph-ico{font-size:3.4rem;animation:php 2.2s ease infinite}@keyframes php{0%,100%{transform:scale(1);opacity:.6}50%{transform:scale(1.1);opacity:1}}.ph-lbl{font-size:.75rem;font-weight:700;color:rgba(255,255,255,.38);text-transform:uppercase;letter-spacing:.07em}.th-img{width:100%;height:100%;object-fit:cover;display:none}.th-vid{width:100%;height:100%;object-fit:cover;display:none;background:#000}.play-ov{display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.18);z-index:2;transition:background .2s}.play-ov:hover{background:rgba(0,0,0,.36)}.play-ring{width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.95);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 26px rgba(0,0,0,.28);transition:transform .2s}.play-ov:hover .play-ring{transform:scale(1.1)}.play-ring i{font-size:1.35rem;color:var(--P1);margin-left:3px}.dur-tag{position:absolute;bottom:10px;right:11px;z-index:3;background:rgba(0,0,0,.72);color:#fff;font-size:.67rem;font-weight:700;border-radius:5px;padding:3px 8px;display:none}.res-info{padding:16px 18px;background:var(--card);transition:background .4s}.res-top{display:flex;align-items:flex-start;gap:9px;flex-wrap:wrap;margin-bottom:8px}.res-title{font-size:.93rem;font-weight:700;color:var(--text);flex:1;min-width:0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.4}.plat-tag{font-size:.62rem;font-weight:800;color:#fff;border-radius:6px;padding:4px 11px;flex-shrink:0;background:var(--grad-btn);margin-top:2px}body.tt .plat-tag{color:#000}.mc-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.mc{background:var(--inp);border-radius:6px;padding:4px 11px;font-size:.7rem;font-weight:700;color:var(--text2)}.q-lbl{font-size:.64rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--text2);opacity:.7;margin-bottom:9px}.q-list{display:flex;flex-direction:column;gap:8px}.qb{width:100%;display:flex;align-items:center;justify-content:space-between;border:none;border-radius:12px;padding:13px 14px;font-family:inherit;cursor:pointer;position:relative;overflow:hidden;transition:all .2s}.qb::after{content:'';position:absolute;inset:0;background:rgba(255,255,255,0);transition:background .2s}.qb:hover::after{background:rgba(255,255,255,.1)}.qb:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.2)}.qb:active{transform:translateY(0)}.qb:disabled{opacity:.65;cursor:not-allowed;transform:none}.qb-l{display:flex;align-items:center;gap:11px;z-index:1;position:relative}.qb-ico{font-size:1.1rem}.qb-name{display:block;font-size:.88rem;font-weight:700;color:#fff;line-height:1.25}.qb-sub{display:block;font-size:.7rem;color:rgba(255,255,255,.75);margin-top:1px}.qb-arr{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:.88rem;color:#fff;z-index:1;position:relative}
-
-/* ═══════ MAIN CONTENT & FEATURES ═══════ */
-.main{max-width:1120px;margin:0 auto;padding:40px 20px 60px}.sec-ttl{font-size:clamp(1.5rem,3.5vw,2rem);font-weight:900;letter-spacing:-.03em;color:var(--text);margin-bottom:10px;transition:color .4s}.sec-sub{font-size:.9rem;color:var(--text2);line-height:1.75;margin-bottom:34px;max-width:580px;transition:color .4s}.ad-box{background:var(--card);border:1.5px dashed var(--border);border-radius:16px;padding:26px;text-align:center;color:var(--text2);font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin:32px 0;opacity:.7}.steps-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-bottom:14px}.step-card{background:var(--card);border-radius:22px;padding:32px 22px;text-align:center;border:2px solid var(--step-br);box-shadow:0 3px 16px rgba(0,0,0,.05);position:relative;overflow:hidden;transition:background .4s,border-color .4s,transform .2s,box-shadow .2s}.step-card:hover{transform:translateY(-5px);box-shadow:0 14px 36px rgba(0,0,0,.1)}.step-card::before{content:'';position:absolute;top:-24px;right:-24px;width:80px;height:80px;border-radius:50%;background:var(--step-bg);opacity:.06;transition:background .4s}.step-num{width:58px;height:58px;border-radius:50%;background:var(--step-bg);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.45rem;font-weight:900;margin:0 auto 18px;box-shadow:0 5px 18px var(--step-sh);transition:background .4s,box-shadow .4s}body.tt .step-num{color:#000}.step-card h3{font-size:1rem;font-weight:800;color:var(--text);margin-bottom:8px;transition:color .4s}.step-card p{font-size:.85rem;color:var(--text2);line-height:1.72;transition:color .4s}.step-card strong{color:var(--P1)}.tip-box{background:var(--card);border-radius:18px;padding:24px 26px;border:2px solid var(--step-br);margin-bottom:38px;transition:background .4s,border-color .4s}.tip-box h2{font-size:1rem;font-weight:800;color:var(--text);margin-bottom:13px;display:flex;align-items:center;gap:9px;transition:color .4s}.tip-box h2 i{color:var(--P1)}.tip-box ul{list-style:none;display:flex;flex-direction:column;gap:8px}.tip-box li{font-size:.86rem;color:var(--text2);line-height:1.6;display:flex;align-items:flex-start;gap:8px;transition:color .4s}.tip-box li::before{content:'▸';color:var(--P1);flex-shrink:0;margin-top:2px;font-size:.75rem}.tip-code{display:inline-block;background:var(--inp);border-radius:5px;padding:1px 8px;font-size:.82rem;font-family:monospace;color:var(--P1);border:1px solid var(--step-br)}.choose-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-bottom:38px}.choose-card{background:var(--card);border-radius:18px;padding:22px 18px;border:1px solid var(--border);box-shadow:0 2px 12px rgba(0,0,0,.05);transition:all .2s}.choose-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,.1)}.ch-ico{width:48px;height:48px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:1.45rem;margin-bottom:12px;background:var(--feat-ico);color:var(--P1);transition:background .4s}.choose-card h3{font-size:.94rem;font-weight:800;color:var(--text);margin-bottom:5px;transition:color .4s}.choose-card p{font-size:.82rem;color:var(--text2);line-height:1.72;transition:color .4s}.feat-list{display:flex;flex-direction:column;gap:24px;margin-bottom:44px}.feat-item{display:grid;grid-template-columns:1fr 150px;gap:24px;align-items:center;background:var(--card);border-radius:20px;padding:24px 26px;border:1px solid var(--border);box-shadow:0 2px 12px rgba(0,0,0,.05);transition:background .4s,border-color .4s,box-shadow .2s}.feat-item:hover{box-shadow:0 10px 30px rgba(0,0,0,.09)}.feat-item:nth-child(even){grid-template-columns:150px 1fr}.feat-item:nth-child(even) .feat-txt{order:2}.feat-item:nth-child(even) .feat-vis{order:1}.feat-txt h3{font-size:1.04rem;font-weight:800;color:var(--text);margin-bottom:8px;transition:color .4s}.feat-txt p{font-size:.86rem;color:var(--text2);line-height:1.78;transition:color .4s}.feat-vis{height:100px;border-radius:14px;background:var(--feat-ico);display:flex;align-items:center;justify-content:center;font-size:3rem;color:var(--P1);transition:background .4s}.faq-list{display:flex;flex-direction:column;gap:8px;margin-bottom:44px}.faq-card{background:var(--card);border-radius:16px;border:1.5px solid var(--border);overflow:hidden;transition:background .4s,border-color .4s,box-shadow .2s}.faq-card:hover{box-shadow:0 4px 14px rgba(0,0,0,.07)}.faq-card details summary{padding:15px 20px;font-size:.91rem;font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;color:var(--text);transition:background .2s,color .4s}.faq-card details summary:hover{background:var(--inp)}.faq-card details summary::-webkit-details-marker{display:none}.faq-card details summary::after{content:'+';font-size:1.3rem;color:var(--P1);font-weight:300;line-height:1;transition:transform .2s,color .4s}.faq-card details[open] summary::after{transform:rotate(45deg)}.faq-card details[open] summary{background:var(--inp);color:var(--P1)}.faq-ans{padding:4px 20px 16px;font-size:.86rem;color:var(--text2);line-height:1.8;transition:color .4s}
-
-/* ═══════ FOOTER & UTILS ═══════ */
-footer{background:#060010;color:#4a3870;border-top:1px solid #140028}.ft-main{max-width:1120px;margin:0 auto;padding:44px 22px;display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:44px}.ft-logo-txt{font-size:1.35rem;font-weight:900;letter-spacing:-.03em;background:linear-gradient(135deg,#833ab4,#e1306c,#fcb045);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:inline-block;margin-bottom:10px}.ft-desc{font-size:.8rem;color:#3a2c60;line-height:1.8;margin-bottom:18px}.ft-socs{display:flex;gap:8px}.ft-soc{width:34px;height:34px;border-radius:8px;background:#150030;display:flex;align-items:center;justify-content:center;font-size:.9rem;color:#6a5a9a;cursor:pointer;transition:all .2s}.ft-soc:hover{background:#2d1850;color:#fff}.ft-col h4{font-size:.7rem;font-weight:800;color:#fff;letter-spacing:.1em;text-transform:uppercase;margin-bottom:14px}.ft-col a{display:block;color:#3a2c60;font-size:.81rem;margin-bottom:8px;cursor:pointer;transition:color .2s}.ft-col a:hover{color:#e1306c}.ft-bot{border-top:1px solid #140028;max-width:1120px;margin:0 auto;padding:16px 22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:.72rem;color:#2a1850}.spin{width:17px;height:17px;border-radius:50%;border:2.5px solid rgba(255,255,255,.3);border-top-color:#fff;display:inline-block;animation:sp .7s linear infinite;flex-shrink:0}@keyframes sp{to{transform:rotate(360deg)}}@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-9px)}60%{transform:translateX(9px)}}.do-shake{animation:shake .4s ease}
-
-/* ═══════ RESPONSIVE ═══════ */
-@media(max-width:900px){.ft-main{grid-template-columns:1fr 1fr}.feat-item,.feat-item:nth-child(even){grid-template-columns:1fr}.feat-vis,.feat-item:nth-child(even) .feat-vis{order:0;height:70px}.feat-item:nth-child(even) .feat-txt{order:0}}
-@media(max-width:660px){.hdr-in{padding:0 14px}.hero-top{padding:42px 14px 0}.dl-card{padding:20px 14px}.main{padding:30px 14px 48px}.ft-main{grid-template-columns:1fr}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title> Bost Teacher Youtube  </title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="//libtl.com/sdk.js" data-zone="10227776" data-sdk="show_10227776"></script>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <style>
+    .active { color: #6366f1; }
+  </style>
 </head>
-<body id="BD">
+<body class="bg-black text-white font-sans">
+  <!-- App Container -->
+  <div id="app" class="min-h-screen pb-20"></div>
 
-<!-- HEADER -->
-<header class="hdr">
-  <div class="hdr-in">
-    <div class="logo" id="logoTxt">STDownloader</div>
-    <div class="hdr-r">
-      <a href="#faq" class="hbtn">FAQ</a>
-    </div>
-  </div>
-</header>
-
-<!-- HERO TOP (colored) -->
-<div class="hero-top" id="heroTop">
-  <div class="hero-blobs"><div class="hblob hb1"></div><div class="hblob hb2"></div><div class="hblob hb3"></div></div>
-  <div class="hero-in">
-    <!-- Platform Pills HTML -->
-    <div class="plat-pills">
-      <button class="pp on" id="pp-ig" onclick="setPlat('ig',this)"><i class="fab fa-instagram"></i><span>Instagram</span></button>
-      <button class="pp" id="pp-tt" onclick="setPlat('tt',this)"><i class="fab fa-tiktok"></i><span>TikTok</span></button>
-      <button class="pp" id="pp-fb" onclick="setPlat('fb',this)"><i class="fab fa-facebook"></i><span>Facebook</span></button>
-    </div>
-    <h1 id="hTitle">Instagram Downloader</h1>
-    <p id="hSub">Download Instagram Videos, Photos, Reels, IGTV &amp; Stories online for free</p>
-  </div>
-</div>
-
-<!-- HERO BOT (white) — card sits here -->
-<div class="hero-bot" id="heroBg">
-  <div class="card-wrap">
-    <div class="dl-card">
-      <div class="inp-row" id="inpRow">
-        <input type="url" id="vUrl" placeholder="Paste Instagram link here…" autocomplete="off" spellcheck="false" oninput="onInp()"/>
-        <button class="x-btn" id="xBtn" onclick="clearInp()"><i class="fas fa-times"></i></button>
-        <button class="paste-btn" onclick="doPaste()"><i class="fas fa-paste"></i> Paste</button>
-      </div>
-      <button class="dl-btn" id="dlBtn" onclick="go()">
-        <i class="fas fa-download"></i>
-        <span id="dlTxt">Download</span>
-        <span id="dlSpin"></span>
-      </button>
-      <div class="prog-wrap" id="progWrap">
-        <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
-        <div class="prog-lbl" id="progLbl">Connecting…</div>
-      </div>
-      <div class="err-panel" id="errPanel">
-        <div class="err-head">
-          <div class="err-ico-wrap"><i class="fas fa-exclamation-triangle" style="color:#e53935"></i></div>
-          <div class="err-ttl" id="errTtl">Invalid link. Please follow these steps:</div>
-        </div>
-        <div class="err-body"><ul class="err-steps" id="errSteps"></ul></div>
-      </div>
-      <div class="res-panel" id="resPanel">
-        <div class="res-card">
-          <div class="thumb-area" onclick="playVid()">
-            <div class="thumb-ph" id="thPH"><div class="ph-ico"><i class="fas fa-play-circle"></i></div><span class="ph-lbl">Video Ready</span></div>
-            <img id="thImg" class="th-img" alt="thumbnail" crossorigin="anonymous"/>
-            <video id="vidEl" class="th-vid" controls playsinline preload="metadata"></video>
-            <div class="play-ov" id="playOv"><div class="play-ring"><i class="fas fa-play"></i></div></div>
-            <div class="dur-tag" id="durTag"></div>
-          </div>
-          <div class="res-info">
-            <div class="res-top">
-              <span class="res-title" id="resTitle">Video</span>
-              <span class="plat-tag" id="platTag">Instagram</span>
-            </div>
-            <div class="mc-row"><span class="mc">MP4</span><span class="mc" id="mc1">HD</span><span class="mc" id="mc2" style="display:none"></span></div>
-            <div class="q-lbl">CHOOSE QUALITY &amp; DOWNLOAD</div>
-            <div class="q-list" id="qList"></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- MAIN CONTENT -->
-<div class="main">
-  <div class="ad-box">ADVERTISEMENT</div>
-
-  <!-- HOW TO -->
-  <section style="margin-bottom:48px">
-    <div class="sec-ttl" id="howTtl">How to download from Instagram?</div>
-    <p class="sec-sub" id="howSub">Follow three easy steps to download video, Reels and photos for free.</p>
-    <div class="steps-grid">
-      <div class="step-card"><div class="step-num">1</div><h3 id="s1h">Copy the URL</h3><p id="s1p">Open the app, tap <strong>⋯</strong> on the post, then tap <strong>Copy Link</strong>.</p></div>
-      <div class="step-card"><div class="step-num">2</div><h3 id="s2h">Paste the link</h3><p id="s2p">Paste the link into STDownloader and tap the <strong>Download</strong> button.</p></div>
-      <div class="step-card"><div class="step-num">3</div><h3 id="s3h">Download</h3><p id="s3p">Choose your preferred quality and <strong>save</strong> the file to your device.</p></div>
-    </div>
-    </section>
-
-  <div class="ad-box">ADVERTISEMENT</div>
-
-  <!-- TIP BOX -->
-  <div class="tip-box" id="tipBox">
-    <h2><i class="fas fa-bolt"></i> <span id="tipTtl">Quick download from your address bar</span></h2>
-    <ul id="tipList"></ul>
+  <!-- Bottom Navigation -->
+  <div class="fixed bottom-0 left-0 right-0 bg-gray-900 border-t border-gray-700 flex justify-around py-3 text-sm">
+    <button onclick="navigate('home')" id="nav-home" class="flex flex-col items-center active">🏠 Home</button>
+    <button onclick="navigate('earn')" id="nav-earn" class="flex flex-col items-center">📋 Earn</button>
+    <button onclick="navigate('withdraw')" id="nav-withdraw" class="flex flex-col items-center">💳 Withdraw</button>
+    <button onclick="navigate('profile')" id="nav-profile" class="flex flex-col items-center">👤 Profile</button>
   </div>
 
-  <!-- WHY CHOOSE -->
-  <div class="sec-ttl" id="choTtl">Why choose STDownloader?</div>
-  <p class="sec-sub" id="choSub">Download videos in just two clicks without compromising on quality.</p>
-  <div class="choose-grid">
-    <div class="choose-card"><div class="ch-ico"><i class="fas fa-rocket"></i></div><h3>Fast download</h3><p>Servers optimized to deliver maximum download speeds worldwide.</p></div>
-    <div class="choose-card"><div class="ch-ico"><i class="fas fa-mobile-alt"></i></div><h3>All devices</h3><p>Works perfectly on Android, iPhone, PC, Mac and any modern browser.</p></div>
-    <div class="choose-card"><div class="ch-ico"><i class="fas fa-bullseye"></i></div><h3>HD quality</h3><p>Download in original HD quality — no compression, no quality loss.</p></div>
-    <div class="choose-card"><div class="ch-ico"><i class="fas fa-lock"></i></div><h3>Private &amp; secure</h3><p>No login needed. We never store your links or personal data.</p></div>
-    <div class="choose-card"><div class="ch-ico"><i class="fas fa-infinity"></i></div><h3>Unlimited</h3><p>No daily caps. Download as many videos as you need, completely free.</p></div>
-    <div class="choose-card"><div class="ch-ico"><i class="fas fa-droplet-slash"></i></div><h3>No watermark</h3><p>Every downloaded video is clean — no logo, no watermark added.</p></div>
-  </div>
+  <script>
+    const MIN_WITHDRAW = 1;
+    const TASK_REWARD = 1;
+    const channelId = "-1002888228180";
+    const botToken = "8415323933:AAGAk95ihplRBEPthyUMxcOxZ2W9_oaFuYs";
 
-  <!-- FEATURES -->
-  <div class="sec-ttl" id="featTtl">STDownloader features</div>
-  <p class="sec-sub" id="featSub">Download any type of content from Instagram, TikTok and Facebook.</p>
-  <div class="feat-list" id="featList"></div>
 
-  <!-- FAQ -->
-  <div id="faq">
-    <div class="sec-ttl" id="faqTtl">Frequently asked questions (FAQ)</div>
-    <p class="sec-sub">This FAQ provides answers to the most common questions about STDownloader.</p>
-    <div class="faq-list" id="faqList"></div>
-  </div>
 
-  <div class="ad-box">ADVERTISEMENT</div>
-</div>
 
-<!-- FOOTER -->
-<footer>
-  <div class="ft-main">
-    <div>
-      <div class="ft-logo-txt">STDownloader</div>
-      <p class="ft-desc">Free downloader for Instagram, TikTok &amp; Facebook. No sign‑up. No watermark. Always HD.</p>
-      <div class="ft-socs">
-        <div class="ft-soc"><i class="fab fa-instagram"></i></div>
-        <div class="ft-soc"><i class="fab fa-facebook"></i></div>
-        <div class="ft-soc"><i class="fab fa-twitter"></i></div>
-        <div class="ft-soc"><i class="fab fa-youtube"></i></div>
-        <div class="ft-soc"><i class="fab fa-tiktok"></i></div>
-      </div>
-    </div>
-    <div class="ft-col">
-      <h4>Instagram</h4>
-      <a onclick="setPlat('ig')">Video Downloader</a>
-      <a onclick="setPlat('ig')">Photo Downloader</a>
-      <a onclick="setPlat('ig')">Reels Downloader</a>
-      <a onclick="setPlat('ig')">Story Downloader</a>
-    </div>
-    <div class="ft-col">
-      <h4>TikTok</h4>
-      <a onclick="setPlat('tt')">Video Downloader</a>
-      <a onclick="setPlat('tt')">No Watermark</a>
-      <a onclick="setPlat('tt')">Audio / MP3</a>
-    </div>
-    <div class="ft-col">
-      <h4>Facebook</h4>
-      <a onclick="setPlat('fb')">Video Downloader</a>
-      <a onclick="setPlat('fb')">Reels Downloader</a>
-    </div>
-  </div>
-  <div class="ft-bot">
-    <span>© 2026 STDownloader. All rights reserved.</span>
-    <span>Not affiliated with Instagram, TikTok or Meta Platforms Inc.</span>
-  </div>
-</footer>
 
-<script>
-/* ═══════════════════════════════════
-   PLATFORM DATA & STATE
-═══════════════════════════════════ */
-const PD={
-  ig:{
-    cls:'',
-    h1:'Instagram Downloader',
-    sub:'Download Instagram Videos, Photos, Reels, IGTV &amp; Stories online for free',
-    ph:'Paste Instagram link here…',
-    errTtl:'Invalid Instagram link. How to get the right link:',
-    errSteps:['Open <strong>Instagram</strong> app or website.','Find the post, Reel, or Story.','Tap the <strong>⋯</strong> (three‑dot) menu, then <strong>Copy Link</strong>.','Come back here and paste it in the box above.'],
-    featTtl:'STDownloader Instagram Features',
-    featSub:'Download any type of Instagram content — videos, photos, Reels, IGTV, Stories and albums.',
-    feats:[
-      {e:'<i class="fas fa-video"></i>',h:'Video Downloader',p:'Download Instagram videos in HD quality. Supports single posts and multi‑video carousels.'},
-      {e:'<i class="fas fa-image"></i>',h:'Photos Downloader',p:'Save Instagram photos instantly. Download single images or full carousel albums at original resolution.'},
-      {e:'<i class="fas fa-film"></i>',h:'Reels Downloader',p:'Download Instagram Reels in HD without a watermark. Save your favourite short‑form videos.'},
-      {e:'<i class="fas fa-history"></i>',h:'Stories Downloader',p:'Save Instagram Stories before they disappear. Download from any public account in original quality.'}
-    ]
-  },
-  tt:{
-    cls:'tt',
-    h1:'TikTok Downloader',
-    sub:'Download TikTok Videos Without Watermark — HD Quality, Completely Free',
-    ph:'Paste TikTok video link here…',
-    errTtl:'Invalid TikTok link. How to get the right link:',
-    errSteps:['Open <strong>TikTok</strong> app.','Find the video you want to download.','Tap the <strong>Share</strong> button (arrow icon).','Tap <strong>Copy Link</strong> — then paste it in the box above.'],
-    featTtl:'STDownloader TikTok Features',
-    featSub:'The most powerful TikTok downloader — no watermark, HD quality, audio extraction and more.',
-    feats:[
-      {e:'<i class="fas fa-video"></i>',h:'TikTok Video Downloader',p:'Download any public TikTok video in HD quality without watermark. Fast, free and works on all devices.'},
-      {e:'<i class="fas fa-droplet-slash"></i>',h:'No Watermark Download',p:'Every TikTok video is completely clean — no TikTok logo or username watermark in the downloaded file.'},
-      {e:'<i class="fas fa-music"></i>',h:'Audio / MP3 Extractor',p:'Extract the audio from any TikTok video as a clean MP3 file. Perfect for saving trending sounds.'},
-      {e:'<i class="fas fa-certificate"></i>',h:'HD Quality',p:'Download TikTok in the highest resolution available, up to 1080p HD.'}
-    ]
-  },
-  fb:{
-    cls:'fb',
-    h1:'Facebook Video Downloader',
-    sub:'Download Facebook Videos and Reels in HD &amp; SD Quality — Free and Fast',
-    ph:'Paste Facebook video link here…',
-    errTtl:'Invalid Facebook link. How to get the right link:',
-    errSteps:['Open <strong>Facebook</strong> app or website.','Find the public video you want to download.','Tap the <strong>⋯</strong> (three-dot) menu on the video post.','Tap <strong>Copy Link</strong> — then paste it in the box above.'],
-    featTtl:'STDownloader Facebook Features',
-    featSub:'Download any public Facebook video, Reel or Watch video in HD and SD quality for free.',
-    feats:[
-      {e:'<i class="fas fa-video"></i>',h:'Facebook Video Downloader',p:'Download public Facebook videos in HD and SD. Works for all public posts, pages and groups.'},
-      {e:'<i class="fas fa-film"></i>',h:'Facebook Reels Downloader',p:'Save Facebook Reels to your device. Download any public Reel in HD quality without a watermark.'},
-      {e:'<i class="fas fa-tv"></i>',h:'Facebook Watch',p:'Videos from public Facebook Watch pages and profiles are fully supported.'},
-      {e:'<i class="fas fa-tachometer-alt"></i>',h:'HD & SD Options',p:'Choose HD for best quality or SD for smaller file size and faster downloads.'}
-    ]
-  }
-};
-let plat='ig';
-const $=id=>document.getElementById(id);
+    const app = document.getElementById('app');
+    const tg = window.Telegram.WebApp;
+    let user = { id: 'guest', username: 'guest', first_name: 'Guest' };
 
-/* ═══════════════════════════════════
-   UI & INTERACTIONS
-═══════════════════════════════════ */
-function setPlat(p,btn){plat=p;const D=PD[p];document.body.className=D.cls;['ig','tt','fb'].forEach(k=>{const el=$('pp-'+k);if(el)el.classList.toggle('on',k===p);});$('hTitle').innerHTML=D.h1;$('hSub').innerHTML=D.sub;$('vUrl').placeholder=D.ph;$('featTtl').textContent=D.featTtl;$('featSub').textContent=D.featSub;$('featList').innerHTML=D.feats.map(f=>`<div class="feat-item"><div class="feat-txt"><h3>${f.h}</h3><p>${f.p}</p></div><div class="feat-vis">${f.e}</div></div>`).join('');resetAll();if(btn)window.scrollTo({top:0,behavior:'smooth'});}
-function onInp(){const v=$('vUrl').value;$('xBtn').classList.toggle('vis',v.length>0);if(!v)hideErr();}
-function clearInp(){$('vUrl').value='';$('xBtn').classList.remove('vis');resetAll();hideErr();$('vUrl').focus();}
-async function doPaste(){const inp=$('vUrl');inp.focus();try{const t=await navigator.clipboard.readText();if(t&&t.trim()){inp.value=t.trim();onInp();}}catch(e){inp.select();}}
-function isValid(url){try{const h=new URL(url).hostname;if(plat==='tt')return h.includes('tiktok.com')||h.includes('vm.tiktok.com');if(plat==='fb')return h.includes('facebook.com')||h.includes('fb.watch')||h.includes('fb.com');return h.includes('instagram.com');}catch{return false;}}
-function showErr(message=null){const D=PD[plat];$('errTtl').textContent=message||D.errTtl;$('errSteps').innerHTML=D.errSteps.map((s,i)=>`<li><div class="err-step-n">${i+1}</div><span>${s}</span></li>`).join('');$('errPanel').style.display='block';}
-function hideErr(){$('errPanel').style.display='none';}
-
-/* ═══════════════════════════════════
-   MAIN DOWNLOAD FLOW
-═══════════════════════════════════ */
-async function go(){
-    const url=$('vUrl').value.trim();
-    if(!url || !isValid(url)){shakeInp();showErr();return;}
-    hideErr();resetAll();setBusy(true);showProg(true);
-    animProg([[10,'Connecting…'],[28,'Fetching info…'],[55,'Processing…'],[80,'Preparing links…']]);
     try {
-        const response = await fetch('/api/download', {
-            method: 'POST',
-            headers: {'Content-Type': 'application/json'},
-            body: JSON.stringify({url: url,plat: plat}),
-        });
-        const result = await response.json();
-        finProg();
-        if (response.ok && result.success) {
-            showResult(result.data);
-        } else {
-            throw new Error(result.message || 'Failed to fetch video data.');
-        }
-    } catch (e) {
-        finProg();showProg(false);setBusy(false);
-        showErr(e.message || 'An error occurred. The service might be down.');
+      if (tg.initDataUnsafe && tg.initDataUnsafe.user) {
+        user = tg.initDataUnsafe.user;
+      }
+    } catch (err) {
+      console.warn('Telegram user not found, running in guest mode.');
     }
-}
 
-/* ═══════════════════════════════════
-   SHOW RESULT & HELPERS
-═══════════════════════════════════ */
-function showResult(data){const{vids,pics,thumb,title,dur}=data;const hv=vids&&vids.length>0,hp=pics&&pics.length>0;$('resTitle').textContent=title||(plat==='ig'?'Instagram':plat==='tt'?'TikTok':'Facebook')+' Media';$('platTag').textContent=plat==='ig'?'Instagram':plat==='tt'?'TikTok':'Facebook';$('mc1').textContent=hv?'HD Video':hp?'Photo':'';if(thumb){$('thImg').src=thumb;$('thImg').style.display='block';$('thPH').style.display='none';if(hv&&vids[0]){$('vidEl').src=vids[0];$('vidEl').preload='metadata';}}if(dur){$('durTag').textContent=dur;$('durTag').style.display='block';$('mc2').textContent=dur;$('mc2').style.display='inline-block';}const ql=$('qList');ql.innerHTML='';let qC;if(plat==='tt')qC=[{e:'<i class="fas fa-video"></i>',l:'Download HD',q:'No Watermark',s:'Best quality, clean',c:'linear-gradient(135deg,#ff0050,#000 55%,#00f2ea)',dark:true},{e:'<i class="fas fa-film"></i>',l:'Download SD',q:'Watermark',s:'Standard quality',c:'linear-gradient(135deg,#ff6b6b,#ff0050)'},{e:'<i class="fas fa-music"></i>',l:'Audio Only',q:'MP3',s:'Extract sound',c:'linear-gradient(135deg,#222,#111)'},];else if(plat==='fb')qC=[{e:'<i class="fas fa-desktop"></i>',l:'Download HD',q:'HD',s:'High definition',c:'linear-gradient(135deg,#1877f2,#0d5ed9)'},{e:'<i class="fas fa-mobile-alt"></i>',l:'Download SD',q:'SD',s:'Standard quality',c:'linear-gradient(135deg,#3b82f6,#1877f2)'},];else qC=[{e:'<i class="fas fa-video"></i>',l:'Download Video',q:'HD',s:'Best quality available',c:'linear-gradient(135deg,#e1306c,#833ab4)'}];if(hv){qC.forEach((o,i)=>{const u=vids[Math.min(i,vids.length-1)]||vids[0];if(i>0&&vids.length<2&&plat!=='tt')return;ql.appendChild(mkBtn(o,u,`${plat}_video_${o.q.replace(/\s/g,'_')}.mp4`));});}if(hp){pics.forEach((u,i)=>{ql.appendChild(mkBtn({e:'<i class="fas fa-image"></i>',l:pics.length>1?`Photo ${i+1}`:'Download Photo',q:'JPG',s:'Original quality',c:'linear-gradient(135deg,#e1306c,#833ab4)'},u,`ig_photo_${i+1}.jpg`));});}if(!hv&&!hp)ql.innerHTML=`<div style="padding:14px;text-align:center;color:#c62828;font-size:.84rem;font-weight:700;background:#fff0f4;border-radius:12px;border:1.5px solid #ffc8d4">⚠ Could not fetch media. Account may be private or link is invalid.</div>`;$('resPanel').style.display='block';$('resPanel').scrollIntoView({behavior:'smooth',block:'nearest'});}
-function mkBtn(o,u,fname){const b=document.createElement('button');b.className='qb';b.style.background=o.c;b.style.color=o.dark?'#000':'#fff';b.innerHTML=`<div class="qb-l"><span class="qb-ico">${o.e}</span><div><span class="qb-name">${o.l} <strong>${o.q}</strong></span><span class="qb-sub">${o.s}</span></div></div><div class="qb-arr"><i class="fas fa-download"></i></div>`;b.addEventListener('click',()=>dlFile(u,fname,b));return b;}
-async function dlFile(url,fname,btn){const orig=btn.innerHTML;btn.disabled=true;btn.innerHTML=`<div class="qb-l"><span class="qb-ico"><span class="spin"></span></span><div><span class="qb-name">Downloading…</span><span class="qb-sub">Please wait</span></div></div>`;try{const r=await fetch(url,{mode:'cors'});if(!r.ok)throw 0;const blob=await r.blob();const bu=URL.createObjectURL(blob);const a=document.createElement('a');a.href=bu;a.download=fname;document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(()=>URL.revokeObjectURL(bu),8000);btn.innerHTML=`<div class="qb-l"><span class="qb-ico">✅</span><div><span class="qb-name">Downloaded!</span><span class="qb-sub">Check your downloads folder</span></div></div>`;setTimeout(()=>{btn.innerHTML=orig;btn.disabled=false;},4000);}catch(e){window.open(url,'_blank','noopener,noreferrer');btn.innerHTML=`<div class="qb-l"><span class="qb-ico">🌐</span><div><span class="qb-name">Opened in a new tab</span><span class="qb-sub">Save the file from there</span></div></div>`;setTimeout(()=>{btn.innerHTML=orig;btn.disabled=false;},5000);}}
-function playVid(){const vp=$('vidEl');if(!vp.src||vp.src===location.href)return;$('thImg').style.display='none';$('thPH').style.display='none';$('playOv').style.display='none';vp.style.display='block';vp.play().catch(()=>{});}
-let _pt=null;
-function animProg(steps){clearInterval(_pt);let i=0;_pt=setInterval(()=>{if(i>=steps.length){clearInterval(_pt);return;}$('progFill').style.width=steps[i][0]+'%';$('progLbl').textContent=steps[i][1];i++;},720);}
-function finProg(){clearInterval(_pt);$('progFill').style.width='100%';$('progLbl').textContent='Done!';}
-function showProg(on){$('progWrap').style.display=on?'block':'none';if(on)$('progFill').style.width='0%';}
-function setBusy(on){$('dlTxt').textContent=on?'Processing…':'Download';$('dlSpin').innerHTML=on?'<span class="spin"></span>':'';$('dlBtn').disabled=on;}
-function resetAll(){$('resPanel').style.display='none';$('qList').innerHTML='';$('thPH').style.display='flex';$('thImg').style.display='none';$('durTag').style.display='none';$('mc2').style.display='none';$('playOv').style.display='flex';const vp=$('vidEl');vp.pause();vp.src='';vp.style.display='none';showProg(false);}
-function shakeInp(){const r=$('inpRow');r.classList.add('do-shake');r.style.borderColor='#ef4444';setTimeout(()=>{r.classList.remove('do-shake');r.style.borderColor='';},560);}
-setPlat('ig',null);
-</script>
+    let balance = parseFloat(localStorage.getItem('balance')) || 0;
+    let totalAds = parseInt(localStorage.getItem('totalAds')) || 0;
+    let userNotified = localStorage.getItem('notified') === 'true';
+    let telegramJoined = localStorage.getItem('telegramJoined') === 'true';
+
+    function save() {
+      localStorage.setItem('balance', balance);
+      localStorage.setItem('totalAds', totalAds);
+    }
+
+    function sendToTelegram(message) {
+      fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+        method: "POST",
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ chat_id: channelId, text: message })
+      });
+    }
+
+    function rewardUser() {
+      balance += TASK_REWARD;
+      totalAds++;
+      save();
+      alert(`✅ You've earned ${TASK_REWARD} Taka!`);
+      navigate(currentPage);
+    }
+
+    function withdrawRequest(method, amount, wallet) {
+      if (balance < MIN_WITHDRAW) return alert("Minimum withdrawal is 1 Taka");
+      if (amount > balance) return alert("You don't have enough balance.");
+      balance -= amount;
+      save();
+      sendToTelegram(`🤑 Withdraw Request\n👤 User: @${user.username} (ID: ${user.id})\n💳 Method: ${method}\n💰 Amount: ${amount} Taka\n📦 Wallet: ${wallet}`);
+      alert("✅ Withdraw request sent!");
+      navigate('home');
+    }
+
+    function renderHome() {
+      app.innerHTML = `
+        <div class="p-4 text-center space-y-4">
+          <div class="bg-gray-800 p-4 rounded-xl">
+            <p class="text-lg">Your Total Balance</p>
+            <p class="text-2xl font-bold text-green-400">৳${balance.toFixed(2)}</p>
+          </div>
+          <img src="https://i.postimg.cc/QdZXk1Tr/FB-IMG-17541461960374316.jpg" class="mx-auto w-64 rounded-lg shadow-lg" alt="Money Image">
+          <button onclick="navigate('earn')" class="mt-4 px-4 py-3 bg-purple-600 text-white rounded-xl">Start Earning Now</button>
+          <div class="mt-6 bg-gray-800 p-4 rounded-xl text-left space-y-2">
+            <h3 class="text-lg font-bold text-yellow-400">📌 Rules & Guidelines:</h3>
+            <ul class="list-disc list-inside text-sm text-gray-300">
+              <li>👉 Telegram চ্যানেলে অবশ্যই Join হতে হবে।</li>
+              <li>👉 Join না করলে টাকা দেওয়া হবে না।</li>
+              <li>👉 পেমেন্ট পাওয়ার পর অবশ্যই অ্যাডমিনকে স্ক্রিনশট পাঠাতে হবে।</li>
+              <li>👉 প্রতিদিন নির্দিষ্ট পরিমাণ অ্যাড দেখানো যাবে।</li>
+              <li>👉 1500 টাকা হলেই উইথড্র দেয়া যাবে।</li>
+              <li>👉 কোনো প্রকার ভুল ইনফো দিলে অ্যাকাউন্ট ব্লক হতে পারে।</li>
+            </ul>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderEarn() {
+      app.innerHTML = `
+        <div class="p-4">
+          <h2 class="text-xl font-bold mb-4">Task Center</h2>
+          <div class="space-y-4">
+            <button onclick="show_10227776().then(rewardUser)" class="w-full bg-green-500 text-black py-3 px-4 rounded-xl font-bold">▶️ Watch Ad – ৳${TASK_REWARD.toFixed(2)}</button>
+            <button onclick="handleTelegramJoin()" class="w-full bg-purple-600 py-3 px-4 rounded-xl font-bold">⭐ Join Telegram – ৳${TASK_REWARD.toFixed(2)}</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function handleTelegramJoin() {
+      if (telegramJoined) {
+        alert("✅ You have already claimed this reward.");
+        return;
+      }
+      const joined = confirm("Have you joined our Telegram channel?");
+      if (joined) {
+        telegramJoined = true;
+        localStorage.setItem('telegramJoined', 'true');
+        rewardUser();
+      } else {
+        alert("⚠️ You must join the Telegram channel to get the reward.");
+      }
+    }
+
+    function renderWithdraw() {
+      app.innerHTML = `
+        <div class="p-4 space-y-4">
+          <h2 class="text-xl font-bold mb-4">Withdraw</h2>
+          <div class="bg-gray-800 p-4 rounded-xl text-center">
+            <p class="text-lg">Available Balance</p>
+            <p class="text-2xl font-bold text-green-400">৳${balance.toFixed(2)}</p>
+          </div>
+          <label class="block">Payment Method
+            <select id="method" class="w-full mt-1 p-2 rounded bg-gray-800 border border-gray-700">
+              <option>Bkash</option>
+              <option>Nagad</option>
+              <option>Rocket</option>
+            </select>
+          </label>
+          <label class="block">Amount (Taka)
+            <input type="number" id="amount" class="w-full mt-1 p-2 rounded bg-gray-800 border border-gray-700" placeholder="Enter amount to withdraw">
+          </label>
+          <label class="block">Wallet Address
+            <input type="text" id="wallet" class="w-full mt-1 p-2 rounded bg-gray-800 border border-gray-700" placeholder="Enter your wallet number">
+          </label>
+          <button onclick="withdrawRequest(document.getElementById('method').value, parseFloat(document.getElementById('amount').value), document.getElementById('wallet').value)" class="w-full bg-purple-600 text-white py-3 px-4 rounded-xl font-bold">Send Withdraw Request</button>
+        </div>
+      `;
+    }
+
+    function renderProfile() {
+      const referLink = `https://t.me/techfisms_bot?start=${user.id}`;
+      app.innerHTML = `
+        <div class="p-4 text-center">
+          <img src="https://telegra.ph/file/1eddf091ab260ad1db295.jpg" class="mx-auto w-24 h-24 rounded-full border-4 border-purple-600"/>
+          <h2 class="text-xl font-bold mt-2">${user.first_name || 'User'} (@${user.username || 'guest'})</h2>
+          <p class="text-green-400">৳${balance.toFixed(2)}</p>
+          <div class="mt-4 bg-gray-800 p-4 rounded-xl">
+            <p class="text-lg">Total Ads Watched: <span class="font-bold">${totalAds}</span></p>
+          </div>
+          <div class="mt-4 bg-gray-800 p-4 rounded-xl">
+            <p class="text-lg font-bold">Your Referral Link:</p>
+            <p class="text-sm mt-2 text-blue-400 break-all">${referLink}</p>
+            <button onclick="navigator.clipboard.writeText('${referLink}'); alert('Referral link copied!')" class="mt-3 px-4 py-2 bg-purple-600 text-white rounded">Copy Link</button>
+          </div>
+        </div>
+      `;
+
+      if (!userNotified && user.username !== 'guest') {
+        sendToTelegram(`👋 New User Joined: @${user.username || 'guest'} (ID: ${user.id})`);
+        localStorage.setItem('notified', 'true');
+      }
+    }
+
+    let currentPage = 'home';
+
+    function navigate(page) {
+      currentPage = page;
+      document.querySelectorAll('button').forEach(btn => btn.classList.remove('active'));
+      document.getElementById('nav-' + page).classList.add('active');
+
+      switch (page) {
+        case 'home': renderHome(); break;
+        case 'earn': renderEarn(); break;
+        case 'withdraw': renderWithdraw(); break;
+        case 'profile': renderProfile(); break;
+      }
+    }
+
+    tg.ready();
+    renderHome();
+  </script>
 </body>
 </html>
